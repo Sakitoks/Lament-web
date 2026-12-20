@@ -1,0 +1,43 @@
+/* 作品主题 —— 改这里就能换掉阅读页的外观。
+   项目里任意位置的 .css 都会自动生效；多个文件按路径字典序依次应用
+   （想控制先后就用 10- / 20- 这样的文件名前缀）。
+   不想让某个文件生效，把扩展名改掉即可（如 theme.css.bak）。 */
+
+.player {
+  /* ── 配色 ── */
+  --kiny-page-bg: #f6f1e6;                                   /* 页面底色 */
+  --kiny-text: #2f2822;                                      /* 正文文字色 */
+
+  /* ── 排印 ── */
+  --kiny-prose-font: sans-serif;  /* 正文字体 */
+  --kiny-prose-size: 1.1rem;                                /* 正文字号 */
+  --kiny-prose-line-height: 1.95;                             /* 行高 */
+  --kiny-content-max-width: 700px;                           /* 阅读栏宽度 */
+
+  /* ── 背景 ── */
+  --kiny-bg-blur: 2px;                                       /* 氛围底图模糊半径 */
+  --kiny-bg-brightness: .6;                                  /* 氛围底图亮度 */
+  --kiny-bg-overlay: rgba(246, 241, 230, .62);                   /* 氛围底图压暗遮罩 */
+
+  /* 想用自带字体？把字体文件（.woff2 / .ttf / .otf / .woff）放进项目任意位置，
+     族名就是文件名去掉扩展名。例如放 fonts/楷体.woff2，这里写：
+     --kiny-prose-font: "楷体", serif; */
+  --kiny-control-bg: rgba(47, 40, 34, .05);
+  --kiny-control-bg-hover: rgba(47, 40, 34, .11);
+  --kiny-control-text: #2f2822;
+  --kiny-control-border: rgba(47, 40, 34, .55);
+  --kiny-accent: rgba(47, 40, 34, .7);
+  --kiny-error: #b03a2e;
+}
+
+/* 深度定制：以 .player 为根写选择器（阅读器 / 网页书库里，播放器之外还有它们自己的
+   界面元素，带 .player 前缀才不会误伤）。例如给底部固定区域加个底色：
+.player .panel-bottom { background: rgba(0, 0, 0, .3); }
+*/
+.kin-center {
+  text-align: center;
+  display: block; /* 确保是块级元素， text-align 才能作用于整行 */
+}
+
+// 在节点内某处放置一个“状态显示区”
+<class=status-bar>好感度：{likability} </class>
